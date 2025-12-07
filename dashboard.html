@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Freelancer Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="logo">📊 BookingApp</h1>
+            <p class="user-name" id="userName">Loading...</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-tab="overview">
+                <span class="icon">📈</span> Overview
+            </a>
+            <a href="#" class="nav-item" data-tab="bookings">
+                <span class="icon">📅</span> Bookings
+            </a>
+            <a href="#" class="nav-item" data-tab="services">
+                <span class="icon">💼</span> Services
+            </a>
+            <a href="#" class="nav-item" data-tab="integrations">
+                <span class="icon">🔗</span> Integrations
+            </a>
+            <a href="#" class="nav-item" data-tab="settings">
+                <span class="icon">⚙️</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout" id="logoutBtn">🚪 Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Overview Tab -->
+        <div class="tab-content active" id="overview-tab">
+            <div class="page-header">
+                <h2>Overview</h2>
+                <p>Welcome back! Here's your booking summary</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-details">
+                        <div class="stat-value" id="totalBookings">0</div>
+                        <div class="stat-label">Total Bookings</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-details">
+                        <div class="stat-value" id="totalRevenue">$0</div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-details">
+                        <div class="stat-value" id="upcomingBookings">0</div>
+                        <div class="stat-label">Upcoming</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-details">
+                        <div class="stat-value" id="completedBookings">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Link -->
+            <div class="booking-link-card">
+                <div>
+                    <h3>📎 Your Booking Link</h3>
+                    <p>Share this link with clients to receive bookings</p>
+                    <div class="link-container">
+                        <input type="text" id="bookingLinkInput" readonly
+                            value="https://yourbookingapp.com/book/loading...">
+                        <button class="btn-copy" id="copyLinkBtn">📋 Copy</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Bookings -->
+            <div class="section-header">
+                <h3>Recent Bookings</h3>
+            </div>
+            <div class="table-container">
+                <table class="bookings-table">
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Service</th>
+                            <th>Date & Time</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentBookingsTable">
+                        <tr>
+                            <td colspan="6" class="empty-state">Loading bookings...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bookings Tab -->
+        <div class="tab-content" id="bookings-tab">
+            <div class="page-header">
+                <h2>All Bookings</h2>
+                <div class="filters">
+                    <select id="statusFilter" class="filter-select">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <input type="date" id="dateFilter" class="filter-input" placeholder="Filter by date">
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="bookings-table">
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Email</th>
+                            <th>Service</th>
+                            <th>Date & Time</th>
+                            <th>Amount</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allBookingsTable">
+                        <tr>
+                            <td colspan="8" class="empty-state">Loading bookings...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Services Tab -->
+        <div class="tab-content" id="services-tab">
+            <div class="page-header">
+                <h2>Your Services</h2>
+                <button class="btn-primary" id="addServiceBtn">➕ Add Service</button>
+            </div>
+
+            <div class="services-grid" id="servicesGrid">
+                <div class="empty-state">Loading services...</div>
+            </div>
+        </div>
+
+        <!-- Integrations Tab -->
+        <div class="tab-content" id="integrations-tab">
+            <div class="page-header">
+                <h2>Social Media Integrations</h2>
+                <p>Connect your social media to auto-respond to leads</p>
+            </div>
+
+            <div class="integrations-grid">
+                <div class="integration-card">
+                    <div class="integration-icon"
+                        style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);">
+                        📷</div>
+                    <h3>Instagram</h3>
+                    <p>Auto-respond to DMs with your booking link</p>
+                    <button class="btn-integration" data-platform="instagram">Connect Instagram</button>
+                    <p class="integration-status">Not connected</p>
+                </div>
+
+                <div class="integration-card">
+                    <div class="integration-icon"
+                        style="background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);">💬</div>
+                    <h3>WhatsApp Business</h3>
+                    <p>Auto-respond to messages instantly</p>
+                    <button class="btn-integration" data-platform="whatsapp">Connect WhatsApp</button>
+                    <p class="integration-status">Not connected</p>
+                </div>
+
+                <div class="integration-card">
+                    <div class="integration-icon"
+                        style="background: linear-gradient(135deg, #000000 0%, #fe2c55 100%);">🎵</div>
+                    <h3>TikTok</h3>
+                    <p>Capture leads from TikTok DMs</p>
+                    <button class="btn-integration" data-platform="tiktok">Connect TikTok</button>
+                    <p class="integration-status">Not connected</p>
+                </div>
+
+                <div class="integration-card">
+                    <div class="integration-icon"
+                        style="background: linear-gradient(135deg, #4285f4 0%, #34a853 50%, #fbbc05 75%, #ea4335 100%);">
+                        📅</div>
+                    <h3>Google Calendar</h3>
+                    <p>Auto-sync bookings to your calendar</p>
+                    <button class="btn-integration" data-platform="calendar">Connect Calendar</button>
+                    <p class="integration-status">Not connected</p>
+                </div>
+            </div>
+
+            <!-- Integration Guide -->
+            <div class="guide-card">
+                <h3>📚 How to Set Up Integrations</h3>
+                <p>Check out our step-by-step guides:</p>
+                <ul>
+                    <li><a href="docs/instagram-setup.md" target="_blank">Instagram DM Automation Guide</a></li>
+                    <li><a href="docs/whatsapp-setup.md" target="_blank">WhatsApp Business API Setup</a></li>
+                    <li><a href="docs/tiktok-setup.md" target="_blank">TikTok Integration Guide</a></li>
+                    <li><a href="docs/calendar-setup.md" target="_blank">Google Calendar Sync Guide</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div class="tab-content" id="settings-tab">
+            <div class="page-header">
+                <h2>Settings</h2>
+            </div>
+
+            <div class="settings-section">
+                <h3>Profile Information</h3>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="settingsName" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Business Name</label>
+                        <input type="text" id="settingsBusinessName" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Bio</label>
+                        <textarea id="settingsBio" class="form-input" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Booking Slug</label>
+                        <input type="text" id="settingsSlug" class="form-input">
+                        <small>Your booking URL: yourbookingapp.com/book/<span id="slugPreview">your-slug</span></small>
+                    </div>
+                    <button type="submit" class="btn-primary">💾 Save Changes</button>
+                </form>
+            </div>
+
+            <div class="settings-section">
+                <h3>Timezone</h3>
+                <select id="timezoneSelect" class="form-input">
+                    <option value="UTC">UTC</option>
+                    <option value="America/New_York">Eastern Time (ET)</option>
+                    <option value="America/Chicago">Central Time (CT)</option>
+                    <option value="America/Denver">Mountain Time (MT)</option>
+                    <option value="America/Los_Angeles">Pacific Time (PT)</option>
+                    <option value="Asia/Kolkata">India Standard Time (IST)</option>
+                    <option value="Europe/London">London (GMT)</option>
+                </select>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/dashboard.js"></script>
+</body>
+
+</html>

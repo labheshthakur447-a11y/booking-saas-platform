@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book your appointment instantly with secure payment">
+    <title id="pageTitle">📅 Book Appointment</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Stripe.js -->
+    <script src="https://js.stripe.com/v3/"></script>
+
+    <link rel="stylesheet" href="styles/booking.css">
+</head>
+
+<body>
+    <!-- Floating particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <div class="container">
+        <!-- Freelancer Header (dynamically loaded) -->
+        <div id="freelancerHeader" class="freelancer-header">
+            <div class="freelancer-avatar" id="freelancerAvatar">
+                <span id="avatarInitials">JD</span>
+            </div>
+            <div class="freelancer-info">
+                <h1 id="freelancerName">Loading...</h1>
+                <p class="freelancer-bio" id="freelancerBio">Please wait...</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">✨ Select Your Service</h2>
+
+        <!-- Services Selection -->
+        <div id="servicesContainer" class="services-grid">
+            <!-- Dynamically loaded services -->
+            <div class="service-card loading-shimmer"></div>
+            <div class="service-card loading-shimmer"></div>
+        </div>
+
+        <div id="bookingFormContainer" style="display: none;">
+            <h2 class="section-title">📅 Choose Date & Time</h2>
+
+            <form id="bookingForm">
+                <input type="hidden" id="selectedServiceId" name="serviceId">
+                <input type="hidden" id="freelancerId" name="freelancerId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookingDate">
+                            📅 Date <span class="required">*</span>
+                        </label>
+                        <input type="date" id="bookingDate" name="bookingDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timeSlot">
+                            ⏰ Time <span class="required">*</span>
+                        </label>
+                        <select id="timeSlot" name="timeSlot" required>
+                            <option value="">Select time</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="13:00">1:00 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                            <option value="17:00">5:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h3 class="section-title">👤 Your Information</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientName">
+                            Full Name <span class="required">*</span>
+                        </label>
+                        <input type="text" id="clientName" name="clientName" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientEmail">
+                            Email <span class="required">*</span>
+                        </label>
+                        <input type="email" id="clientEmail" name="clientEmail" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientPhone">
+                        Phone (Optional)
+                    </label>
+                    <input type="tel" id="clientPhone" name="clientPhone" placeholder="+1 (555) 000-0000">
+                </div>
+
+                <div class="form-group">
+                    <label for="clientNotes">
+                        Special Requests (Optional)
+                    </label>
+                    <textarea id="clientNotes" name="clientNotes" rows="3"
+                        placeholder="Any specific requirements or questions?"></textarea>
+                </div>
+
+                <h3 class="section-title">💳 Payment Details</h3>
+
+                <div class="payment-summary" id="paymentSummary">
+                    <div class="summary-row">
+                        <span>Service Price:</span>
+                        <span id="totalAmount">$0.00</span>
+                    </div>
+                    <div class="summary-row deposit">
+                        <span>Deposit (10%):</span>
+                        <span id="depositAmount">$0.00</span>
+                    </div>
+                    <div class="summary-note">
+                        💡 You'll pay the remaining balance after your appointment
+                    </div>
+                </div>
+
+                <!-- Stripe Card Element -->
+                <div class="form-group">
+                    <label>
+                        💳 Card Information <span class="required">*</span>
+                    </label>
+                    <div id="cardElement" class="stripe-element"></div>
+                    <div id="cardErrors" class="error-message"></div>
+                </div>
+
+                <button type="submit" class="button-primary" id="payButton">
+                    🚀 Pay Deposit & Confirm Booking
+                </button>
+
+                <p class="secure-note">
+                    🔒 Secure payment powered by Stripe. Your card details are never stored on our servers.
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success">
+            <div class="success-icon">🎉</div>
+            <h2>Booking Confirmed!</h2>
+            <p id="successMessage">
+                Your appointment has been booked and confirmed.
+                We've sent a confirmation email to your inbox.
+            </p>
+            <button class="button-primary" onclick="window.location.reload()">
+                Book Another Appointment
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner-large"></div>
+        <p>Processing your booking...</p>
+    </div>
+
+    <!-- Powered By Badge -->
+    <div class="powered-by">
+        Powered by <strong>BookingApp</strong> 🚀
+    </div>
+
+    <script src="scripts/booking.js"></script>
+</body>
+
+</html>

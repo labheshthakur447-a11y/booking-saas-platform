@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vibrant and fun booking app for scheduling appointments">
+    <title>✨ Micro-Booking App</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            color: #1a1a2e;
+            line-height: 1.6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+
+            33% {
+                transform: translateY(-100px) translateX(50px) rotate(120deg);
+            }
+
+            66% {
+                transform: translateY(-50px) translateX(-50px) rotate(240deg);
+            }
+        }
+
+        .particle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.4);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 215, 0, 0.3);
+            top: 60%;
+            left: 80%;
+            animation-delay: 3s;
+        }
+
+        .particle:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 105, 180, 0.3);
+            top: 80%;
+            left: 20%;
+            animation-delay: 6s;
+        }
+
+        .particle:nth-child(4) {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 255, 255, 0.3);
+            top: 20%;
+            left: 70%;
+            animation-delay: 9s;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 32px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset,
+                0 8px 32px rgba(102, 126, 234, 0.4);
+            padding: 48px 40px;
+            max-width: 520px;
+            width: 100%;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                filter: hue-rotate(0deg);
+            }
+
+            50% {
+                filter: hue-rotate(20deg);
+            }
+        }
+
+        .subtitle {
+            color: #6b7280;
+            font-size: 17px;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            animation: fadeIn 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .form-group:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .form-group:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .form-group:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .form-group:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1a1a2e;
+        }
+
+        input[type="date"],
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 16px 18px;
+            font-size: 16px;
+            font-family: inherit;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            background: #ffffff;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            -webkit-appearance: none;
+            appearance: none;
+            font-weight: 500;
+        }
+
+        input[type="date"]:focus,
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15), 0 8px 24px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        input[type="date"]:hover,
+        input[type="text"]:hover,
+        input[type="email"]:hover,
+        select:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg width='14' height='9' viewBox='0 0 14 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L7 7.5L13 1.5' stroke='%23667eea' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            padding-right: 48px;
+            cursor: pointer;
+        }
+
+        input::placeholder {
+            color: #9ca3af;
+        }
+
+        .button-primary {
+            width: 100%;
+            padding: 18px 28px;
+            font-size: 18px;
+            font-weight: 700;
+            font-family: inherit;
+            color: #FFFFFF;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 16px;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .button-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .button-primary:hover::before {
+            left: 100%;
+        }
+
+        .button-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.5);
+        }
+
+        .button-primary:active {
+            transform: translateY(-1px) scale(1);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .button-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .input-hint {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .required {
+            color: #f43f5e;
+            font-weight: 700;
+        }
+
+        /* Success message */
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 32px 48px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(16, 185, 129, 0.4);
+            z-index: 1000;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .success-message.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 32px 24px;
+                border-radius: 24px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .particle {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <div class="container">
+        <h1>✨ Book Your Appointment</h1>
+        <p class="subtitle">Select your preferred date and time</p>
+
+        <form id="bookingForm">
+            <div class="form-group">
+                <label for="bookingDate">
+                    📅 Date <span class="required">*</span>
+                </label>
+                <input type="date" id="bookingDate" name="bookingDate" required aria-label="Select booking date">
+                <p class="input-hint">Choose your appointment date</p>
+            </div>
+
+            <div class="form-group">
+                <label for="timeSlot">
+                    ⏰ Time Slot <span class="required">*</span>
+                </label>
+                <select id="timeSlot" name="timeSlot" required aria-label="Select time slot">
+                    <option value="">Select a time</option>
+                    <option value="09:00">9:00 AM</option>
+                    <option value="10:00">10:00 AM</option>
+                    <option value="11:00">11:00 AM</option>
+                    <option value="12:00">12:00 PM</option>
+                    <option value="13:00">1:00 PM</option>
+                    <option value="14:00">2:00 PM</option>
+                    <option value="15:00">3:00 PM</option>
+                    <option value="16:00">4:00 PM</option>
+                    <option value="17:00">5:00 PM</option>
+                </select>
+                <p class="input-hint">Available slots: 9 AM - 5 PM</p>
+            </div>
+
+            <div class="form-group">
+                <label for="clientName">
+                    👤 Full Name <span class="required">*</span>
+                </label>
+                <input type="text" id="clientName" name="clientName" placeholder="John Doe" required
+                    aria-label="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="clientEmail">
+                    📧 Email Address <span class="required">*</span>
+                </label>
+                <input type="email" id="clientEmail" name="clientEmail" placeholder="john@example.com" required
+                    aria-label="Enter your email address">
+                <p class="input-hint">We'll send your confirmation here</p>
+            </div>
+
+            <button type="submit" class="button-primary" id="payButton">
+                🚀 Book & Pay Deposit
+            </button>
+        </form>
+    </div>
+
+    <div class="success-message" id="successMessage">
+        🎉 Booking Confirmed!
+    </div>
+
+    <script>
+        // Initialize Supabase
+        const SUPABASE_URL = 'https://babweqxvezwltxtyqjmx.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJhYndlcXh2ZXp3bHR4dHlxam14Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUwMTkyMTUsImV4cCI6MjA4MDU5NTIxNX0.VJyyL8he_mPFsjCJWr2GPvqCSMfyuAbaVKeUtYgK0QQ';
+
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('bookingDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Form elements
+        const form = document.getElementById('bookingForm');
+        const payButton = document.getElementById('payButton');
+        const successMessage = document.getElementById('successMessage');
+
+        // Confetti function
+        function createConfetti() {
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#ffd700', '#ff69b4', '#00ffff'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // Form submission handler
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Get form values
+            const formData = {
+                booking_date: dateInput.value,
+                time_slot: document.getElementById('timeSlot').value,
+                client_name: document.getElementById('clientName').value,
+                client_email: document.getElementById('clientEmail').value,
+                created_at: new Date().toISOString(),
+                status: 'pending'
+            };
+
+            // Update button state
+            payButton.disabled = true;
+            payButton.innerHTML = '<span class="spinner"></span> Processing...';
+
+            try {
+                // Insert booking into Supabase
+                const { data, error } = await supabase
+                    .from('bookings')
+                    .insert([formData])
+                    .select();
+
+                if (error) {
+                    throw error;
+                }
+
+                console.log('✅ Booking saved to Supabase:', data);
+
+                // Success animation
+                payButton.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                payButton.innerHTML = '✅ Success!';
+
+                // Show success message
+                successMessage.classList.add('show');
+                createConfetti();
+
+                // Reset after animation
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                    payButton.disabled = false;
+                    payButton.innerHTML = '🚀 Book & Pay Deposit';
+                    payButton.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                    form.reset();
+                    dateInput.setAttribute('min', today);
+                }, 2500);
+
+            } catch (error) {
+                console.error('❌ Error saving booking:', error);
+
+                // Error state
+                payButton.style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
+                payButton.innerHTML = '❌ Error - Try Again';
+
+                setTimeout(() => {
+                    payButton.disabled = false;
+                    payButton.innerHTML = '🚀 Book & Pay Deposit';
+                    payButton.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                }, 2500);
+
+                alert(`Error: ${error.message}\n\nPlease ensure the 'bookings' table exists in your Supabase database with columns: booking_date, time_slot, client_name, client_email, created_at, status`);
+            }
+        });
+
+        // Input animation effects
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.style.transform = 'scale(1.02)';
+                input.parentElement.style.transition = 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+
+            input.addEventListener('blur', () => {
+                input.parentElement.style.transform = 'scale(1)';
+            });
+        });
+
+        console.log('🎨 Vibrant Booking App Loaded!');
+        console.log('📊 Supabase connected:', SUPABASE_URL);
+    </script>
+</body>
+
+</html>

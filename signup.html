@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Join Elite Freelancers | Sign Up</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8941E;
+            --navy: #0A1128;
+            --light-navy: #1A2642;
+            --cream: #FFFEF7;
+        }
+
+        body {
+            font-family: 'Outfit', Georgia, serif;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            color: var(--cream);
+        }
+
+        .auth-container {
+            background: linear-gradient(135deg, rgba(26, 38, 66, 0.95) 0%, rgba(10, 17, 40, 0.98) 100%);
+            backdrop-filter: blur(40px);
+            border-radius: 32px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.6),
+                0 0 100px rgba(212, 175, 55, 0.1);
+            padding: 56px 48px;
+            max-width: 480px;
+            width: 100%;
+            position: relative;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.5;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo h1 {
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold) 0%, #FFF 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .logo p {
+            color: rgba(255, 254, 247, 0.6);
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px 22px;
+            font-size: 16px;
+            font-family: inherit;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            background: rgba(26, 38, 66, 0.4);
+            color: var(--cream);
+            transition: all 0.4s;
+            font-weight: 500;
+        }
+
+        input::placeholder {
+            color: rgba(255, 254, 247, 0.3);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(26, 38, 66, 0.6);
+            box-shadow:
+                0 0 0 4px rgba(212, 175, 55, 0.15),
+                0 8px 24px rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 20px;
+            font-size: 18px;
+            font-weight: 700;
+            font-family: inherit;
+            color: var(--navy);
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow:
+                0 8px 32px rgba(212, 175, 55, 0.3),
+                0 12px 40px rgba(212, 175, 55, 0.4);
+            position: relative;
+            overflow: hidden;
+            margin-top: 16px;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow:
+                0 16px 48px rgba(212, 175, 55, 0.5),
+                0 0 80px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 32px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+        }
+
+        .divider span {
+            background: rgba(10, 17, 40, 0.98);
+            padding: 0 16px;
+            position: relative;
+            color: rgba(255, 254, 247, 0.5);
+            font-size: 14px;
+        }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 32px;
+            color: rgba(255, 254, 247, 0.6);
+            font-size: 15px;
+        }
+
+        .footer-link a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .footer-link a:hover {
+            color: #FFF;
+            text-shadow: 0 0 12px var(--gold);
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #FCA5A5;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .success-message {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #6EE7B7;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="logo">
+            <h1>✨ BookingApp</h1>
+            <p>Join elite freelancers</p>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+        <div id="successMessage" class="success-message"></div>
+
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" placeholder="Jane Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label for="businessName">Business Name</label>
+                <input type="text" id="businessName" placeholder="Your Business (optional)">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Min. 6 characters" required minlength="6">
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+                🚀 Create Free Account
+            </button>
+        </form>
+
+        <div class="divider">
+            <span>or</span>
+        </div>
+
+        <div class="footer-link">
+            Already have an account? <a href="login.html">Sign In</a>
+        </div>
+
+        <div class="footer-link" style="margin-top: 16px;">
+            <a href="landing.html">← Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        const SUPABASE_URL = 'https://babweqxvezwltxtyqjmx.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJhYndlcXh2ZXp3bHR4dHlxam14Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUwMTkyMTUsImV4cCI6MjA4MDU5NTIxNX0.VJyyL8he_mPFsjCJWr2GPvqCSMfyuAbaVKeUtYgK0QQ';
+
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        const form = document.getElementById('signupForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value;
+            const businessName = document.getElementById('businessName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Hide messages
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Creating account...';
+
+            try {
+                // Sign up with Supabase Auth
+                const { data: authData, error: authError } = await supabase.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        data: {
+                            full_name: fullName,
+                            business_name: businessName
+                        }
+                    }
+                });
+
+                if (authError) throw authError;
+
+                // Create freelancer profile
+                const bookingSlug = email.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '-');
+
+                const { error: profileError } = await supabase
+                    .from('freelancers')
+                    .insert([{
+                        id: authData.user.id,
+                        email: email,
+                        full_name: fullName,
+                        business_name: businessName || fullName,
+                        booking_slug: bookingSlug,
+                        is_active: true
+                    }]);
+
+                if (profileError && profileError.code !== '23505') { // Ignore duplicate key errors
+                    throw profileError;
+                }
+
+                // Success!
+                successMessage.textContent = '✅ Account created! Redirecting to dashboard...';
+                successMessage.style.display = 'block';
+
+                // Redirect to dashboard after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+
+            } catch (error) {
+                console.error('Signup error:', error);
+                errorMessage.textContent = error.message || 'Failed to create account. Please try again.';
+                errorMessage.style.display = 'block';
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = '🚀 Create Free Account';
+            }
+        });
+
+        console.log('✨ Luxury signup page loaded!');
+    </script>
+</body>
+
+</html>

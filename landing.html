@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Never Miss a Lead Again | Premium Booking Platform</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8941E;
+            --navy: #0A1128;
+            --light-navy: #1A2642;
+            --cream: #FFFEF7;
+        }
+
+        body {
+            font-family: 'Outfit', Georgia, serif;
+            color: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--navy);
+        }
+
+        /* Luxury Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+            padding: 160px 24px 120px;
+            text-align: center;
+            position: relative;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 28px;
+            background: linear-gradient(135deg, var(--gold) 0%, #FFF 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 22px;
+            color: rgba(255, 254, 247, 0.8);
+            max-width: 700px;
+            margin: 0 auto 48px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 20px 48px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.4s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            color: var(--navy);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(212, 175, 55, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 24px;
+            text-align: center;
+        }
+
+        .section-dark {
+            background: linear-gradient(135deg, rgba(10, 17, 40, 0.6) 0%, rgba(26, 38, 66, 0.8) 100%);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .section-darker {
+            background: var(--navy);
+        }
+
+        h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--gold) 0%, #FFF 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Feature Cards */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            max-width: 1200px;
+            margin: 64px auto 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(26, 38, 66, 0.8) 0%, rgba(10, 17, 40, 0.9) 100%);
+            padding: 48px;
+            border-radius: 24px;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(20px);
+            transition: all 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 16px 48px rgba(212, 175, 55, 0.3);
+        }
+
+        .feature-card .icon {
+            font-size: 64px;
+            margin-bottom: 24px;
+            filter: drop-shadow(0 0 20px var(--gold));
+        }
+
+        .feature-card h3 {
+            font-size: 26px;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .feature-card p {
+            color: rgba(255, 254, 247, 0.7);
+            font-size: 17px;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 48px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-value {
+            font-size: 72px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold) 0%, #FFF 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            color: rgba(255, 254, 247, 0.7);
+            margin-top: 8px;
+        }
+
+        /* Price Card */
+        .price-card {
+            max-width: 600px;
+            margin: 64px auto 0;
+            background: linear-gradient(135deg, rgba(26, 38, 66, 0.9) 0%, rgba(10, 17, 40, 0.95) 100%);
+            padding: 56px;
+            border-radius: 32px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+        }
+
+        .price {
+            font-size: 96px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold) 0%, #FFF 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 32px 0;
+        }
+
+        .benefits {
+            list-style: none;
+            text-align: left;
+            margin-top: 32px;
+        }
+
+        .benefits li {
+            padding: 16px 0;
+            font-size: 18px;
+            color: var(--cream);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        footer {
+            background: var(--navy);
+            padding: 48px 24px;
+            text-align: center;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+            color: rgba(255, 254, 247, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hero -->
+    <section class="hero">
+        <h1>✨ Never Miss a Lead<br>from Social Media Again</h1>
+        <p>Elite freelancers use automation to capture every Instagram, WhatsApp, and TikTok lead instantly—collecting
+            deposits before competitors even reply.</p>
+        <div class="cta-buttons">
+            <a href="signup.html" class="btn btn-gold">🚀 Start Free (No Card Required)</a>
+            <a href="#features" class="btn btn-outline">See How It Works</a>
+        </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="section-dark" id="features">
+        <h2>The Million-Dollar Problem</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="icon">⏰</div>
+                <h3>Too Slow = Lost Revenue</h3>
+                <p>You reply 4-5 hours later. They've already booked your competitor.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📱</div>
+                <h3>DM Chaos</h3>
+                <p>Instagram, WhatsApp, TikTok—leads everywhere, impossible to track.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">💸</div>
+                <h3>No-Show Nightmare</h3>
+                <p>They say "yes" but ghost. No deposit = no commitment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="section-darker">
+        <h2>✨ Your Premium Solution</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="icon">⚡</div>
+                <h3>Instant Auto-Response</h3>
+                <p>DM received → Booking link sent in <2 seconds. 24/7 automated capture.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">💳</div>
+                <h3>10% Deposit Locked In</h3>
+                <p>Money in YOUR account before they show up. Guaranteed commitment.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📅</div>
+                <h3>Auto-Calendar Sync</h3>
+                <p>Google Calendar updated instantly. Email confirmations automatic.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section-dark">
+        <div class="stats">
+            <div>
+                <div class="stat-value">90%</div>
+                <div class="stat-label">Faster Response</div>
+            </div>
+            <div>
+                <div class="stat-value">10%</div>
+                <div class="stat-label">Upfront Deposit</div>
+            </div>
+            <div>
+                <div class="stat-value">24/7</div>
+                <div class="stat-label">Always On</div>
+            </div>
+            <div>
+                <div class="stat-value">$0</div>
+                <div class="stat-label">To Start</div>
+            </div>
+        </div>
+        <li>✅ Premium dashboard & analytics</li>
+        <li>✅ Keep 100% of your earnings</li>
+        </ul>
+        <a href="signup.html" class="btn btn-gold" style="width: 100%; margin-top: 32px;">Start Free Now 🚀</a>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section-dark">
+        <h2 style="font-size: 56px;">Ready to Capture Every Lead?</h2>
+        <p style="font-size: 22px; color: rgba(255, 254, 247, 0.8); margin-bottom: 40px;">Join elite freelancers who
+            never miss an opportunity</p>
+        <a href="signup.html" class="btn btn-gold">Get Started Free - No Credit Card Required</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="font-size: 16px;">&copy; 2025 Booking Platform. Built for elite freelancers.</p>
+        <p style="margin-top: 16px;">Made with ❤️ and gold ✨</p>
+    </footer>
+</body>
+
+</html>

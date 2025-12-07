@@ -1,0 +1,4 @@
+<!-- Add Razorpay SDK to book.html -->
+<!-- Insert this in the <head> section of book.html -->
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
